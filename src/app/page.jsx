@@ -237,18 +237,20 @@ export default function App() {
             </a>
 
             <nav className="hidden md:flex items-center gap-6 font-medium">
-              <a href="/drops" className="hover:opacity-80 transition">
+              <a href="/drops" onClick={() => trackEvent("nav_click", { label: "Hot Drops" })} className="hover:opacity-80 transition">
                 Hot Drops
               </a>
-              <a href="/about" className="hover:opacity-80 transition">
+              <a href="/about" onClick={() => trackEvent("nav_click", { label: "About" })} className="hover:opacity-80 transition">
                 About
               </a>
-              <a href="#subscribe" className="hover:opacity-80 transition">
+              <a href="#subscribe" onClick={() => trackEvent("nav_click", { label: "Subscribe" })} className="hover:opacity-80 transition">
                 Subscribe
               </a>
               <a
                 href="#order"
+                onClick={() => trackEvent("nav_click", { label: "Order/Inquire" })}
                 className="bg-red text-white px-4 py-2 rounded-sm shadow-retro hover:translate-x-[2px] hover:translate-y-[2px] transition-all"
+                
               >
                 Order / Inquire
               </a>
@@ -288,6 +290,7 @@ export default function App() {
               <div className="flex flex-wrap gap-4 pt-4">
                 <a
                   href="/drops"
+                  onClick={() => trackEvent("hero_cta_click", { cta: "View Hot Drops" })}
                   className="group bg-red text-white px-8 py-4 rounded-sm shadow-retro font-bold text-lg hover:translate-x-[2px] hover:translate-y-[2px] transition-all duration-200"
                 >
                   View Hot Drops
@@ -295,6 +298,7 @@ export default function App() {
                 </a>
                 <a
                   href="#subscribe"
+                  onClick={() => trackEvent("hero_cta_click", { cta: "Get Notified" })}
                   className="border-2 border-white px-8 py-4 rounded-sm hover:bg-white hover:text-ink transition-all duration-200 font-bold text-lg"
                 >
                   Get Notified
@@ -338,14 +342,14 @@ export default function App() {
             </div>
             <div className="flex gap-3">
               <button
-                onClick={prev}
+                onClick={() => { prev(); trackEvent("carousel_nav", { direction: "prev" }); }}
                 className="border-2 border-white bg-ink px-5 py-3 rounded-sm shadow-retro text-white hover:translate-x-[2px] hover:translate-y-[2px] transition-all font-bold"
                 aria-label="Previous"
               >
                 ←
               </button>
               <button
-                onClick={next}
+                onClick={() => { next(); trackEvent("carousel_nav", { direction: "next" }); }}
                 className="border-2 border-white bg-ink px-5 py-3 rounded-sm shadow-retro text-white hover:translate-x-[2px] hover:translate-y-[2px] transition-all font-bold"
                 aria-label="Next"
               >
