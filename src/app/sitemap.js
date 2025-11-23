@@ -1,7 +1,7 @@
-// src/app/sitemap.js
+
 
 export default function sitemap() {
-  const baseUrl = "https://digimark-sole-rep.vercel.app/"; // change to your real domain
+  const baseUrl = "https://digimark-sole-rep.vercel.app/"; 
 
   return [
     {
